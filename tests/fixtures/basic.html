@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture Page</title>
+<style>
+  @font-face { font-family: "FakeCustom"; src: url("data:font/woff2;base64,AAAA") format("woff2"); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+  .site-header { position: sticky; top: 0; height: 48px; background: #0f172a; color: white; padding: 12px 20px; font-weight: 700; z-index: 5; }
+  .chat { position: fixed; right: 16px; bottom: 16px; width: 72px; height: 72px; border-radius: 50%; background: #ef4444; color: white; display: flex; align-items: center; justify-content: center; z-index: 6; }
+  main { padding: 24px; max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 32px; margin: 0 0 12px; }
+  .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .grad { height: 120px; border-radius: 10px; background: linear-gradient(90deg, #2563eb, #9333ea); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+  .bgimg { height: 80px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23fde68a'/%3E%3Ccircle cx='20' cy='20' r='10' fill='%23f59e0b'/%3E%3C/svg%3E"); background-repeat: repeat; border: 1px solid #ccc; }
+  .tall { height: 900px; }
+  iframe { border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
+  footer { padding: 20px; background: #111827; color: white; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header">Sticky Header</header>
+<div class="chat" id="chat">Chat</div>
+<main>
+  <h1>Fixture Heading Text</h1>
+  <p id="para">This is a paragraph with some <a href="https://example.com/info">a link</a> inside it.</p>
+  <div class="card">
+    <img id="png-img" src="test.png" width="120" height="60" alt="Test PNG">
+    <div class="grad" style="margin-top:12px">Gradient Box</div>
+  </div>
+  <div class="card bgimg" id="bgimg"></div>
+  <div class="card">
+    <button id="fixture-button" type="button" style="padding:8px 14px">Button label</button>
+    <iframe title="Embedded frame" width="200" height="60" srcdoc="<p>Frame content</p>"></iframe>
+  </div>
+  <div class="tall"></div>
+  <div class="card" id="bottom">Bottom Content</div>
+</main>
+<footer>Footer Text</footer>
+</body>
+</html>

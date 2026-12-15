@@ -1,0 +1,27 @@
+{
+  "name": "prtsvg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bookmarklet that archives any page as a self-contained SVG, powered by dom-to-svg.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/est/PrtSvg.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "preview": "node scripts/serve.mjs dist",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build --silent && node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "dom-to-svg": "0.12.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "1.64.0",
+    "typescript": "^5.7.0"
+  }
+}

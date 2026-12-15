@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lazy Fixture</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #ffffff; color: #111827; }
+  header { height: 60px; background: #1d4ed8; color: white; padding: 16px 24px; font-weight: 700; }
+  main { padding: 24px; max-width: 720px; margin: 0 auto; }
+  .block { height: 520px; border-bottom: 1px solid #e5e7eb; padding-top: 20px; }
+  .lazy-card { padding: 20px; border: 1px solid #cbd5e1; border-radius: 12px; }
+  .lazy-card img { display: block; width: 160px; height: 80px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>Lazy Page Header</header>
+<main>
+  <h1>Lazy Loading Fixture</h1>
+  <div class="block"><p>Top block — this is visible before scrolling.</p></div>
+  <div class="block"><p>Second block.</p></div>
+  <div class="block"><p>Third block.</p></div>
+  <div class="block"><p>Fourth block.</p></div>
+  <div class="block"><p>Fifth block.</p></div>
+  <div class="block"><p>Sixth block.</p></div>
+  <div class="lazy-card" id="lazy-card">
+    <p>Bottom of the page. Content below is injected only after scrolling near the bottom.</p>
+    <div id="late-slot"></div>
+  </div>
+</main>
+<script>
+  // Simulates JS-driven lazy content that does not exist in the DOM until the user scrolls near it.
+  (function () {
+    var card = document.getElementById('lazy-card');
+    var loaded = false;
+    function maybeFill() {
+      if (loaded) return;
+      var rect = card.getBoundingClientRect();
+      if (rect.top > window.innerHeight + 200) return;
+      loaded = true;
+      var p = document.createElement('p');
+      p.id = 'late-content';
+      p.textContent = 'Late loaded content appeared after scrolling.';
+      var img = document.createElement('img');
+      img.id = 'late-img';
+      img.src = 'test.png';
+      img.width = 160;
+      img.height = 80;
+      img.alt = 'Late image';
+      document.getElementById('late-slot').append(p, img);
+    }
+    window.addEventListener('scroll', maybeFill, { passive: true });
+  })();
+</script>
+</body>
+</html>

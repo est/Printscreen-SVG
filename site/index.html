@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="PrtSvg — Archive any page as a single SVG" data-zh="PrtSvg — 把任意页面归档为单个 SVG">PrtSvg — Archive any page as a single SVG</title>
+  <meta name="description" content="A bookmarklet that turns the current page into a self-contained SVG archive. Real text, vector layout, inline images. Local only, no uploads.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='9' y='6' width='14' height='20' rx='2.5' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M12 12h8M12 16h8M12 20h5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="PrtSvg">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="3.2" y="2.4" width="11.6" height="15.2" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.3 7h5.4M6.3 10h5.4M6.3 13h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14.8 12.2l2.7 2.7m0 0v-2.2m0 2.2h-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        PrtSvg
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#install" data-en="Install" data-zh="安装">Install</a>
+        <a href="#how" data-en="How it works" data-zh="工作方式">How it works</a>
+        <a href="#options" data-en="Options" data-zh="选项">Options</a>
+        <a href="#limits" data-en="Limits" data-zh="已知限制">Limits</a>
+        <a href="demo.html" data-en="Demo" data-zh="演示页">Demo</a>
+        <a href="https://github.com/est/PrtSvg" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+      <button class="btn ghost lang-toggle" type="button" data-lang-toggle data-en="中文" data-zh="English" aria-label="Switch language">中文</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="eyebrow" data-en="Bookmarklet · Chrome &amp; Edge · Local only" data-zh="书签工具 · Chrome 与 Edge · 纯本地">Bookmarklet · Chrome &amp; Edge · Local only</div>
+      <h1 data-en="Archive any page as a single SVG." data-zh="把任意页面归档为单个 SVG。">Archive any page as a single SVG.</h1>
+      <p class="lead" data-en="PrtSvg turns the page you are looking at into a self-contained vector archive: real layout, selectable text, inline images. No screenshots, no server, no account." data-zh="PrtSvg 把当前正在浏览的页面转成自包含的矢量归档：保留真实布局、可选中文本与内嵌图片。不是截图，不上传，不需要账号。">PrtSvg turns the page you are looking at into a self-contained vector archive: real layout, selectable text, inline images. No screenshots, no server, no account.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#install" data-en="Get the bookmarklet" data-zh="获取书签">Get the bookmarklet</a>
+        <a class="btn" href="demo.html" data-en="Try it on the demo page" data-zh="在演示页试用">Try it on the demo page</a>
+      </div>
+      <ul class="hero-facts">
+        <li data-en-html="Real <code>&amp;lt;text&amp;gt;</code> &amp; vector layout" data-zh-html="保留真实 <code>&amp;lt;text&amp;gt;</code> 与矢量布局">Real <code>&lt;text&gt;</code> &amp; vector layout</li>
+        <li data-en="Self-contained SVG with inlined images" data-zh="图片内嵌的自包含 SVG">Self-contained SVG with inlined images</li>
+        <li data-en="Whole page or a dragged region" data-zh="支持整页或拖选区域">Whole page or a dragged region</li>
+        <li data-en="Nothing leaves your browser" data-zh="所有内容留在浏览器本地">Nothing leaves your browser</li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="install">
+      <div class="section-head">
+        <span class="kicker">01</span>
+        <h2 data-en="Install the bookmarklet" data-zh="安装书签">Install the bookmarklet</h2>
+        <p class="section-intro" data-en="A small bookmarklet loads the latest single-file bundle from GitHub Pages. No extension or build step is required to use it." data-zh="一小段书签代码会从 GitHub Pages 加载最新的单文件脚本。使用它不需要安装扩展，也不需要本地构建。">A small bookmarklet loads the latest single-file bundle from GitHub Pages. No extension or build step is required to use it.</p>
+      </div>
+      <div class="install-grid">
+        <div class="card install-card">
+          <ol class="steps">
+            <li data-en-html="<span><strong>Drag</strong> the <strong>PrtSvg</strong> button below to your bookmarks bar.</span>" data-zh-html="<span>把下方的 <strong>PrtSvg</strong> 按钮<strong>拖到书签栏</strong>。</span>"><span><strong>Drag</strong> the <strong>PrtSvg</strong> button below to your bookmarks bar.</span></li>
+            <li data-en-html="<span>Open any regular web page in <strong>Chrome</strong> or <strong>Edge</strong> and click the bookmark.</span>" data-zh-html="<span>在 <strong>Chrome</strong> 或 <strong>Edge</strong> 中打开任意普通网页，点击该书签。</span>"><span>Open any regular web page in <strong>Chrome</strong> or <strong>Edge</strong> and click the bookmark.</span></li>
+            <li data-en-html="<span>Choose <strong>whole page</strong> or a <strong>region</strong>, then <strong>save the SVG</strong> or <strong>copy its source</strong>.</span>" data-zh-html="<span>选择<strong>整页</strong>或<strong>区域</strong>，然后<strong>另存为 SVG</strong>或<strong>复制 SVG 源码</strong>。</span>"><span>Choose <strong>whole page</strong> or a <strong>region</strong>, then <strong>save the SVG</strong> or <strong>copy its source</strong>.</span></li>
+          </ol>
+          <div class="install-row">
+            <a class="bookmarklet" id="bookmarklet" href="#" draggable="true" aria-label="PrtSvg bookmarklet">
+              <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3.2" y="1.8" width="11.6" height="15.2" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6.3 6.4h5.4M6.3 9.4h5.4M6.3 12.4h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M13.8 14.4h4.2m0 0l-1.6-1.6m1.6 1.6l-1.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="bm-label">PrtSvg<small data-en="Drag to bookmarks" data-zh="拖到书签栏">Drag to bookmarks</small></span>
+            </a>
+            <button class="btn" type="button" id="copy-bookmarklet" data-en="Copy bookmarklet" data-zh="复制书签代码">Copy bookmarklet</button>
+            <button class="btn" type="button" id="copy-snippet" data-en="Copy console snippet" data-zh="复制控制台代码">Copy console snippet</button>
+          </div>
+          <div class="status-line" id="install-status" role="status" aria-live="polite"></div>
+          <p class="install-note" data-en-html="Bookmarklets run in the page you are viewing. Sites with a strict <strong>Content-Security-Policy</strong> can block them — open DevTools and run the console snippet there instead." data-zh-html="书签脚本会在你正在浏览的页面中运行。启用了严格 <strong>Content-Security-Policy</strong> 的站点可能会拦截它——此时可打开开发者工具，在控制台运行备用代码。">Bookmarklets run in the page you are viewing. Sites with a strict <strong>Content-Security-Policy</strong> can block them — open DevTools and run the console snippet there instead.</p>
+
+          <details class="code-details">
+            <summary data-en="Bookmarklet source, console fallback &amp; loader URL" data-zh="书签源码、控制台备用代码与加载器地址">Bookmarklet source, console fallback &amp; loader URL</summary>
+            <div class="code-block-wrap">
+              <div class="code-label">
+                <span data-en="Bookmarklet" data-zh="书签代码">Bookmarklet</span>
+              </div>
+              <pre class="code"><code id="bookmarklet-code"></code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-label">
+                <span data-en="Console fallback (DevTools → Console)" data-zh="控制台备用代码（开发者工具 → Console）">Console fallback (DevTools → Console)</span>
+              </div>
+              <pre class="code"><code id="snippet-code"></code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-label">
+                <span data-en="Loader URL" data-zh="加载器地址">Loader URL</span>
+                <button class="btn ghost" type="button" id="copy-loader-url" data-en="Copy URL" data-zh="复制地址">Copy URL</button>
+              </div>
+              <pre class="code"><code data-loader-url></code></pre>
+            </div>
+          </details>
+        </div>
+
+        <aside class="card note-card">
+          <h3 data-en="What you are installing" data-zh="你安装的是什么">What you are installing</h3>
+          <ul class="note-list">
+            <li data-en-html="<strong>One static loader.</strong> The bookmarklet imports <code>loader.js</code> from this GitHub Pages site and invokes <code>run()</code>. Updates deploy automatically, so you rarely reinstall." data-zh-html="<strong>单个静态加载器。</strong>书签从本 GitHub Pages 站点导入 <code>loader.js</code> 并调用 <code>run()</code>。更新会自动部署，通常不需要重新安装。"><strong>One static loader.</strong> The bookmarklet imports <code>loader.js</code> from this GitHub Pages site and invokes <code>run()</code>. Updates deploy automatically, so you rarely reinstall.</li>
+            <li data-en-html="<strong>Local only.</strong> Conversion happens in your browser. Nothing is uploaded, and there is no server or telemetry." data-zh-html="<strong>纯本地。</strong>转换完全在你的浏览器中进行，不上传任何内容，也没有服务端或遥测。"><strong>Local only.</strong> Conversion happens in your browser. Nothing is uploaded, and there is no server or telemetry.</li>
+            <li data-en-html="<strong>Open source.</strong> MIT-licensed code on <a href='https://github.com/est/PrtSvg' target='_blank' rel='noreferrer'>GitHub</a>, built with <a href='https://github.com/felixfbecker/dom-to-svg' target='_blank' rel='noreferrer'>dom-to-svg</a> and deployed by GitHub Actions." data-zh-html="<strong>开源。</strong>MIT 许可，源码托管在 <a href='https://github.com/est/PrtSvg' target='_blank' rel='noreferrer'>GitHub</a>，基于 <a href='https://github.com/felixfbecker/dom-to-svg' target='_blank' rel='noreferrer'>dom-to-svg</a> 构建，通过 GitHub Actions 部署。"><strong>Open source.</strong> MIT-licensed code on <a href="https://github.com/est/PrtSvg" target="_blank" rel="noreferrer">GitHub</a>, built with <a href="https://github.com/felixfbecker/dom-to-svg" target="_blank" rel="noreferrer">dom-to-svg</a> and deployed by GitHub Actions.</li>
+            <li data-en="Requires a Chromium browser: Chrome or Edge on desktop. Not aimed at printing or Office workflows." data-zh="需要 Chromium 内核桌面浏览器：Chrome 或 Edge。不面向打印或 Office 工作流。">Requires a Chromium browser: Chrome or Edge on desktop. Not aimed at printing or Office workflows.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <span class="kicker">02</span>
+        <h2 data-en="What happens when you click" data-zh="点击之后发生什么">What happens when you click</h2>
+        <p class="section-intro" data-en="A compact modal appears over the page. You pick a few options, confirm, and get an SVG you can save or copy." data-zh="点击书签后页面会出现一个紧凑的面板。选好选项并确认，就能得到可另存或复制的 SVG。">A compact modal appears over the page. You pick a few options, confirm, and get an SVG you can save or copy.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="card feature">
+          <span class="num">01 / CAPTURE</span>
+          <h3 data-en="Read the live DOM" data-zh="读取实时 DOM">Read the live DOM</h3>
+          <p data-en="The modal asks for the scope and options. PrtSvg reads layout and computed styles from the page as it is, then converts the subtree into SVG groups, shapes and text nodes with dom-to-svg." data-zh="面板先询问范围和选项。PrtSvg 读取页面当前的真实布局与计算样式，再用 dom-to-svg 把 DOM 子树转换为 SVG 分组、图形和文本节点。">The modal asks for the scope and options. PrtSvg reads layout and computed styles from the page as it is, then converts the subtree into SVG groups, shapes and text nodes with dom-to-svg.</p>
+        </article>
+        <article class="card feature">
+          <span class="num">02 / EMBED</span>
+          <h3 data-en="Inline images &amp; resources" data-zh="内嵌图片与资源">Inline images &amp; resources</h3>
+          <p data-en="Images and CSS backgrounds are fetched and embedded as data URIs so the archive works offline. Cross-origin failures are never sent through a proxy; they are listed in the result's Notes panel." data-zh="图片与 CSS 背景会被抓取并内嵌为 data URI，使归档可离线打开。跨域失败不会走任何代理，而是列在结果面板的“提示”里。">Images and CSS backgrounds are fetched and embedded as data URIs so the archive works offline. Cross-origin failures are never sent through a proxy; they are listed in the result's Notes panel.</p>
+        </article>
+        <article class="card feature">
+          <span class="num">03 / KEEP</span>
+          <h3 data-en="Save a file or copy the source" data-zh="另存文件或复制源码">Save a file or copy the source</h3>
+          <p data-en="Save as… opens the browser's file picker (with a download fallback), or copy the SVG source text to the clipboard. The result modal also previews the SVG and warns about anything skipped." data-zh="“另存为…”会打开浏览器文件选择器（不支持时退回普通下载），也可以把 SVG 源码文本写入剪贴板。结果面板同时提供预览，并提示被跳过的内容。">Save as… opens the browser's file picker (with a download fallback), or copy the SVG source text to the clipboard. The result modal also previews the SVG and warns about anything skipped.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="options">
+      <div class="section-head">
+        <span class="kicker">03</span>
+        <h2 data-en="Options in the modal" data-zh="面板中的选项">Options in the modal</h2>
+        <p class="section-intro" data-en="Everything is shown on one compact screen. Advanced choices are grouped inside a bordered section so the common path stays short." data-zh="所有选项都紧凑地展示在同一屏里。高级选项用单独带边框的区域区分，常用路径保持简短。">Everything is shown on one compact screen. Advanced choices are grouped inside a bordered section so the common path stays short.</p>
+      </div>
+      <div class="options-grid">
+        <div class="card option-card">
+          <h3 data-en="Basic" data-zh="基础选项">Basic</h3>
+          <div class="option-list">
+            <div class="option-name" data-en="Capture scope" data-zh="捕获范围">Capture scope</div>
+            <div class="option-desc" data-en-html="<strong>Whole page</strong> captures the full scrollable document; <strong>Region</strong> lets you drag a rectangle inside the current viewport." data-zh-html="<strong>整页</strong>捕获整个可滚动文档；<strong>区域</strong>允许在当前视口内拖拽框选矩形。"><strong>Whole page</strong> captures the full scrollable document; <strong>Region</strong> lets you drag a rectangle inside the current viewport.</div>
+            <div class="option-name" data-en="Images" data-zh="图片">Images</div>
+            <div class="option-desc" data-en-html="<strong>Inline</strong> (default) embeds images as data URIs for a self-contained archive. <strong>Keep links</strong> makes a smaller file but images break offline." data-zh-html="<strong>内嵌</strong>（默认）把图片以 data URI 嵌入，归档自包含。<strong>保留链接</strong>文件更小，但离线时图片会失效。"><strong>Inline</strong> (default) embeds images as data URIs for a self-contained archive. <strong>Keep links</strong> makes a smaller file but images break offline.</div>
+          </div>
+          <p class="option-foot" data-en="The result view offers Save as… and Copy SVG. Clipboard copies SVG source text; Chromium doesn't allow writing image/svg+xml to the clipboard." data-zh="结果页提供“另存为…”与“复制 SVG”。剪贴板写入的是 SVG 源码文本；Chromium 不允许向剪贴板写入 image/svg+xml 类型。">The result view offers Save as… and Copy SVG. Clipboard copies SVG source text; Chromium doesn't allow writing image/svg+xml to the clipboard.</p>
+        </div>
+        <div class="card option-card advanced">
+          <h3><span data-en="Advanced" data-zh="高级">Advanced</span> <span class="pill" data-en="boxed in the modal" data-zh="面板内单独成框">boxed in the modal</span></h3>
+          <div class="option-list">
+            <div class="option-name" data-en="Fixed &amp; sticky elements" data-zh="固定与吸顶元素">Fixed &amp; sticky elements</div>
+            <div class="option-desc" data-en="On by default. Kept once at their first-screen position in whole-page captures; turn off to omit headers, chat bubbles and other floating UI. Whole-page only." data-zh="默认开启。整页捕获时仅在首屏位置保留一次；关闭可去除导航栏、悬浮按钮等固定元素。仅适用于整页。">On by default. Kept once at their first-screen position in whole-page captures; turn off to omit headers, chat bubbles and other floating UI. Whole-page only.</div>
+            <div class="option-name" data-en="Preload lazy content" data-zh="预加载懒加载内容">Preload lazy content</div>
+            <div class="option-desc" data-en="Off by default. Scrolls through the page once to trigger lazy loading before capturing. Slower, and may change page state. Whole-page only." data-zh="默认关闭。捕获前先滚动整页以触发懒加载。速度较慢，且可能改变页面状态。仅适用于整页。">Off by default. Scrolls through the page once to trigger lazy loading before capturing. Slower, and may change page state. Whole-page only.</div>
+            <div class="option-name" data-en="Include page background" data-zh="包含页面背景">Include page background</div>
+            <div class="option-desc" data-en="On by default. Keeps the root canvas background colour; turn off to emit a transparent background." data-zh="默认开启。保留根画布背景色；关闭则输出透明背景。">On by default. Keeps the root canvas background colour; turn off to emit a transparent background.</div>
+            <div class="option-name" data-en="Embed source URL and time" data-zh="写入来源网址与时间">Embed source URL and time</div>
+            <div class="option-desc" data-en="On by default. Writes the page title, source URL and UTC capture time as SVG title/desc metadata. Turn off for a cleaner file." data-zh="默认开启。以 SVG 的 title/desc 元数据写入页面标题、来源 URL 与 UTC 捕获时间。关闭可得到更干净的文件。">On by default. Writes the page title, source URL and UTC capture time as SVG title/desc metadata. Turn off for a cleaner file.</div>
+          </div>
+          <p class="option-foot" data-en="Fonts are not embedded. Text stays selectable using font-family names and falls back to fonts installed on the viewing machine." data-zh="字体不会内嵌。文本保持可选中，使用 font-family 名称，在查看端由系统已安装字体回退渲染。">Fonts are not embedded. Text stays selectable using font-family names and falls back to fonts installed on the viewing machine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="limits">
+      <div class="section-head">
+        <span class="kicker">04</span>
+        <h2 data-en="Known limits" data-zh="已知限制">Known limits</h2>
+        <p class="section-intro" data-en="PrtSvg is an archiver, not a browser engine. It re-draws the page with dom-to-svg, so a few things are intentionally out of scope or reported as notes." data-zh="PrtSvg 是归档工具，而不是浏览器引擎。它通过 dom-to-svg 重绘页面，因此有些内容有意不支持，或会在结果中提示。">PrtSvg is an archiver, not a browser engine. It re-draws the page with dom-to-svg, so a few things are intentionally out of scope or reported as notes.</p>
+      </div>
+      <ul class="limits-grid">
+        <li data-en-html="<strong>Strict Content-Security-Policy.</strong> Pages that disallow dynamic module imports can block the bookmarklet; use the console snippet instead." data-zh-html="<strong>严格的 Content-Security-Policy。</strong>禁止动态模块导入的页面会拦截书签，此时请使用控制台备用代码。"><strong>Strict Content-Security-Policy.</strong> Pages that disallow dynamic module imports can block the bookmarklet; use the console snippet instead.</li>
+        <li data-en-html="<strong>Current viewport width.</strong> Layout is captured at the window width you are using. Resize the window first if you need another breakpoint." data-zh-html="<strong>当前视口宽度。</strong>布局按当前窗口宽度捕获；需要其他断点请先调整窗口大小。"><strong>Current viewport width.</strong> Layout is captured at the window width you are using. Resize the window first if you need another breakpoint.</li>
+        <li data-en-html="<strong>Lazy or virtualized content</strong> only exists after it is loaded. Enable “Preload lazy content” for a scrolling pass, accepting that it may change page state." data-zh-html="<strong>懒加载或虚拟滚动内容</strong>只有在加载后才存在。可开启“预加载懒加载内容”先滚动一遍，但这可能改变页面状态。"><strong>Lazy or virtualized content</strong> only exists after it is loaded. Enable “Preload lazy content” for a scrolling pass, accepting that it may change page state.</li>
+        <li data-en-html="<strong>iframes, closed Shadow DOM, canvas, video and embedded objects</strong> are not captured and may appear blank. Detected elements are listed in the result notes." data-zh-html="<strong>iframe、closed Shadow DOM、canvas、video 与嵌入对象</strong>不会被捕获，可能显示为空白。检测到的元素会列在结果提示中。"><strong>iframes, closed Shadow DOM, canvas, video and embedded objects</strong> are not captured and may appear blank. Detected elements are listed in the result notes.</li>
+        <li data-en-html="<strong>Cross-origin resources need CORS.</strong> Images without CORS headers cannot be fetched for inlining and remain external URLs, reported in the notes. No proxy is used." data-zh-html="<strong>跨域资源需要 CORS。</strong>没有 CORS 响应头的图片无法抓取内嵌，会保留为外部 URL 并列在提示中。不经过任何代理。"><strong>Cross-origin resources need CORS.</strong> Images without CORS headers cannot be fetched for inlining and remain external URLs, reported in the notes. No proxy is used.</li>
+        <li data-en-html="<strong>Complex CSS is approximated</strong> by dom-to-svg: filters, blend modes, backdrop effects, shadows and some repeated or sized backgrounds may render differently or be missing." data-zh-html="<strong>复杂 CSS 由 dom-to-svg 近似绘制：</strong>滤镜、混合模式、背景模糊、阴影以及部分重复或指定尺寸的背景可能显示不同或缺失。"><strong>Complex CSS is approximated</strong> by dom-to-svg: filters, blend modes, backdrop effects, shadows and some repeated or sized backgrounds may render differently or be missing.</li>
+        <li data-en-html="<strong>No embedded fonts.</strong> Text nodes keep their font-family names; machines without those fonts will substitute fallbacks." data-zh-html="<strong>不内嵌字体。</strong>文本节点保留 font-family 名称；缺少这些字体的机器会使用回退字体。"><strong>No embedded fonts.</strong> Text nodes keep their font-family names; machines without those fonts will substitute fallbacks.</li>
+        <li data-en-html="<strong>Large pages make large files.</strong> Full-page archives of long or image-heavy pages can be tens of megabytes and take a moment; region capture is often lighter." data-zh-html="<strong>大页面会生成大文件。</strong>很长或图片密集的页面整页归档可能有数十 MB，并需要一些处理时间；区域捕获通常更轻量。"><strong>Large pages make large files.</strong> Full-page archives of long or image-heavy pages can be tens of megabytes and take a moment; region capture is often lighter.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div data-en="PrtSvg — MIT License · Built with dom-to-svg · Local-only by design" data-zh="PrtSvg — MIT 许可 · 基于 dom-to-svg 构建 · 设计上纯本地运行">PrtSvg — MIT License · Built with dom-to-svg · Local-only by design</div>
+      <div class="footer-links">
+        <a href="demo.html" data-en="Demo" data-zh="演示页">Demo</a>
+        <a href="https://github.com/est/PrtSvg" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/est/PrtSvg/issues" target="_blank" rel="noreferrer" data-en="Issues" data-zh="问题反馈">Issues</a>
+        <a href="https://github.com/felixfbecker/dom-to-svg" target="_blank" rel="noreferrer">dom-to-svg</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

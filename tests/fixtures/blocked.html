@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blocked Resource Fixture</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #ffffff; color: #111827; }
+  main { padding: 24px; max-width: 720px; margin: 0 auto; }
+  img { display: block; border: 1px solid #cbd5e1; margin: 12px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blocked Resource Fixture</h1>
+  <p>The first image is same-origin and can be embedded. The second is cross-origin without CORS headers.</p>
+  <img id="ok-img" src="test.png" width="120" height="60" alt="Same-origin image">
+  <img id="blocked-img" width="120" height="60" alt="Cross-origin image">
+</main>
+</body>
+</html>

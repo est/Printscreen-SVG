@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="PrtSvg demo — Fieldnotes" data-zh="PrtSvg 演示页 — Fieldnotes">PrtSvg demo — Fieldnotes</title>
+  <meta name="description" content="A sample editorial page for trying the PrtSvg bookmarklet.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='9' y='6' width='14' height='20' rx='2.5' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M12 12h8M12 16h8M12 20h5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-page" id="top">
+  <header class="demo-bar">
+    <div class="wrap demo-bar-inner">
+      <a class="brand" href="./" aria-label="PrtSvg">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="3.2" y="2.4" width="11.6" height="15.2" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.3 7h5.4M6.3 10h5.4M6.3 13h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14.8 12.2l2.7 2.7m0 0v-2.2m0 2.2h-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        PrtSvg
+      </a>
+      <span class="demo-badge" data-en="Demo page" data-zh="演示页">Demo page</span>
+      <nav class="demo-bar-links" aria-label="Demo navigation">
+        <a href="./" data-en="← Docs" data-zh="← 说明页">← Docs</a>
+        <a href="./#install" data-en="Install bookmarklet" data-zh="安装书签">Install bookmarklet</a>
+        <a href="https://github.com/est/PrtSvg" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button class="btn ghost lang-toggle" type="button" data-lang-toggle data-en="中文" data-zh="English" aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-tip">
+    <div class="wrap tip-inner">
+      <span data-en="This is a sample page for trying the bookmarklet. Click PrtSvg on it and capture the whole page or any region." data-zh="这是一个用来试用书签的示例页面。安装后在本页点击 PrtSvg，可捕获整页或任意区域。">This is a sample page for trying the bookmarklet. Click PrtSvg on it and capture the whole page or any region.</span>
+      <a href="./#install" data-en="Get the bookmarklet →" data-zh="获取书签 →">Get the bookmarklet →</a>
+    </div>
+  </div>
+
+  <article class="wrap demo-article">
+    <header class="article-head">
+      <div class="article-kicker">FIELDNOTES · ISSUE 07 · <span data-en="ARCHIVES" data-zh="归档">ARCHIVES</span></div>
+      <h1 data-en="A field guide to keeping what you read." data-zh="把读过的东西留住的实地指南。">A field guide to keeping what you read.</h1>
+      <p class="article-lead" data-en="The web is a lending library with a very short return window. A good archive is not a screenshot of a page — it is a copy you can still open, search and read years later." data-zh="互联网更像一个归还期限极短的借阅馆。好的归档不是页面截图，而是一份多年后仍能打开、搜索和阅读的副本。">The web is a lending library with a very short return window. A good archive is not a screenshot of a page — it is a copy you can still open, search and read years later.</p>
+      <div class="byline">
+        <span class="avatar" aria-hidden="true">MH</span>
+        <span class="byline-text">
+          <strong>Mira Hollis</strong>
+          <span class="byline-meta"><span data-en="Notes on tools &amp; memory" data-zh="关于工具与记忆的笔记">Notes on tools &amp; memory</span> · <time datetime="2026-11-18">18 Nov 2026</time> · <span data-en="6 min read" data-zh="阅读约 6 分钟">6 min read</span></span>
+        </span>
+      </div>
+    </header>
+
+    <figure class="hero-figure">
+      <img src="assets/demo-art.png" width="720" height="420" alt="Stylised landscape at dusk with hills and a path leading toward a low sun">
+      <figcaption data-en="Fig. 1 — A page is more than its pixels: structure, text and images all carry meaning." data-zh="图 1 — 页面不只是像素：结构、文字与图片都承载着信息。">Fig. 1 — A page is more than its pixels: structure, text and images all carry meaning.</figcaption>
+    </figure>
+
+    <div class="article-body">
+      <p class="opening" data-en="Most bookmarking tools save a link and call it a day. A link is a promise someone else will keep the page online, in the same shape, with the same images. That promise expires often. Saving the page itself is a small act of self-defence: the recipe, the repair guide, the essay you will want to quote again in five years." data-zh="大多数书签工具保存一个链接就结束了。链接其实是在指望别人一直把页面维持在原来的样子，图片也还在原来的位置。这种指望经常会过期。把页面本身存下来，是一种小小的自我保护：那份食谱、那篇维修指南、那篇五年后你还想引用的文章。">Most bookmarking tools save a link and call it a day. A link is a promise someone else will keep the page online, in the same shape, with the same images. That promise expires often. Saving the page itself is a small act of self-defence: the recipe, the repair guide, the essay you will want to quote again in five years.</p>
+
+      <h2 data-en="Why archives drift" data-zh="归档为什么会走样">Why archives drift</h2>
+      <p data-en="Screenshots freeze everything into pixels. They are faithful at first glance, but heavy, hard to search, and awkward to copy from. A vector archive makes a different trade: text stays text, borders stay lines, and images are carried along as embedded data. The result is compact enough to keep in a folder and still opens like a page." data-zh="截图把所有东西冻结成像素，乍看很忠实，但体积大、难以搜索，也不方便复制内容。矢量归档做了另一种取舍：文字仍是文字，边框仍是线条，图片作为内嵌数据一起带走。结果足够小巧，可以放进文件夹长期保存，打开时依然像一页网页。">Screenshots freeze everything into pixels. They are faithful at first glance, but heavy, hard to search, and awkward to copy from. A vector archive makes a different trade: text stays text, borders stay lines, and images are carried along as embedded data. The result is compact enough to keep in a folder and still opens like a page.</p>
+
+      <blockquote class="pullquote">
+        <p data-en="“An archive is useful when you forget how you found it.”" data-zh="“真正的归档，是在你已经忘记当初怎么找到它的时候仍然有用。”">“An archive is useful when you forget how you found it.”</p>
+        <cite data-en="— Working note, winter 2026" data-zh="— 工作笔记，2026 年冬">— Working note, winter 2026</cite>
+      </blockquote>
+
+      <h2 data-en="Three habits that help" data-zh="三个有用的习惯">Three habits that help</h2>
+      <div class="card-grid">
+        <section class="note-card-demo">
+          <span class="note-num">01</span>
+          <h3 data-en="Capture the layout" data-zh="保留布局">Capture the layout</h3>
+          <p data-en="Headings, columns and spacing are part of the argument. A page that keeps its geometry is easier to trust later." data-zh="标题、分栏与间距本身也是内容的一部分。保留几何结构的页面，日后更容易让人信任。">Headings, columns and spacing are part of the argument. A page that keeps its geometry is easier to trust later.</p>
+        </section>
+        <section class="note-card-demo">
+          <span class="note-num">02</span>
+          <h3 data-en="Keep the words selectable" data-zh="让文字可选中">Keep the words selectable</h3>
+          <p data-en="Copy a paragraph, search inside the file, or read it aloud. Text that is still text is worth more than a picture of text." data-zh="复制一段、在文件里搜索、或者朗读出来。仍然是文字的文字，比文字的图片更有价值。">Copy a paragraph, search inside the file, or read it aloud. Text that is still text is worth more than a picture of text.</p>
+        </section>
+        <section class="note-card-demo">
+          <span class="note-num">03</span>
+          <h3 data-en="Check what was missed" data-zh="检查遗漏了什么">Check what was missed</h3>
+          <p data-en="Every capture has edges: embedded frames, protected images, live charts. A short note of what was skipped is more honest than silent perfection." data-zh="每次捕获都有边界：嵌入的框架、受保护的图片、实时图表。简短记录跳过了什么，比假装完美更诚实。">Every capture has edges: embedded frames, protected images, live charts. A short note of what was skipped is more honest than silent perfection.</p>
+        </section>
+      </div>
+
+      <figure class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3 data-en="Reading time by month" data-zh="每月阅读时长">Reading time by month</h3>
+            <p class="chart-sub" data-en="Hours logged in a small personal notebook, 2026" data-zh="来自一本小小私人笔记本的记录，2026 年">Hours logged in a small personal notebook, 2026</p>
+          </div>
+          <div class="chart-legend"><span class="legend-dot"></span><span data-en="hours" data-zh="小时">hours</span></div>
+        </div>
+        <svg class="demo-chart" viewBox="0 0 560 170" role="img" aria-label="Bar chart of reading hours from July to December">
+          <line x1="20" y1="140" x2="540" y2="140" stroke="#d6d3d1" stroke-width="1"/>
+          <g fill="#0f766e" opacity="0.9">
+            <rect x="52" y="86" width="42" height="54" rx="4"/>
+            <rect x="138" y="70" width="42" height="70" rx="4"/>
+            <rect x="224" y="96" width="42" height="44" rx="4"/>
+            <rect x="310" y="52" width="42" height="88" rx="4"/>
+            <rect x="396" y="38" width="42" height="102" rx="4"/>
+            <rect x="482" y="60" width="42" height="80" rx="4"/>
+          </g>
+          <g fill="#57534e" font-family="Arial, sans-serif" font-size="11" text-anchor="middle">
+            <text x="73" y="158">Jul</text>
+            <text x="159" y="158">Aug</text>
+            <text x="245" y="158">Sep</text>
+            <text x="331" y="158">Oct</text>
+            <text x="417" y="158">Nov</text>
+            <text x="503" y="158">Dec</text>
+          </g>
+          <g fill="#0f766e" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+            <text x="73" y="77">6.2</text>
+            <text x="159" y="61">7.8</text>
+            <text x="245" y="87">5.1</text>
+            <text x="331" y="43">9.4</text>
+            <text x="417" y="29">10.8</text>
+            <text x="503" y="51">8.6</text>
+          </g>
+        </svg>
+      </figure>
+
+      <h2 data-en="Reading log" data-zh="阅读记录">Reading log</h2>
+      <p data-en="A small table is a good test for an archiver: borders, alternating rows, alignment and wrapped captions all have to survive the trip." data-zh="小表格很适合用来检验归档工具：边框、隔行底色、对齐方式和换行说明都得完整保留下来。">A small table is a good test for an archiver: borders, alternating rows, alignment and wrapped captions all have to survive the trip.</p>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th data-en="Title" data-zh="标题">Title</th>
+              <th data-en="Kind" data-zh="类型">Kind</th>
+              <th data-en="Saved as" data-zh="存档格式">Saved as</th>
+              <th data-en="Year" data-zh="年份">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-en="The Quiet Web" data-zh="安静的互联网">The Quiet Web</td>
+              <td data-en="Essay" data-zh="随笔">Essay</td>
+              <td><code>svg</code></td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <td data-en="Repairing a brass lamp" data-zh="修理一盏黄铜台灯">Repairing a brass lamp</td>
+              <td data-en="Guide" data-zh="指南">Guide</td>
+              <td><code>svg</code></td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <td data-en="Notes on slow reading" data-zh="慢读笔记">Notes on slow reading</td>
+              <td data-en="Notes" data-zh="笔记">Notes</td>
+              <td><code>svg</code></td>
+              <td>2025</td>
+            </tr>
+            <tr>
+              <td data-en="Maps of small rivers" data-zh="小河的地图">Maps of small rivers</td>
+              <td data-en="Atlas" data-zh="图集">Atlas</td>
+              <td><code>svg</code></td>
+              <td>2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-head">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="code-title">keep-the-page.txt</span>
+        </div>
+        <pre><code>Open the page while it is still here.
+Capture the layout, the text and the images.
+Check the notes. Save one file.</code></pre>
+      </div>
+
+      <h2 data-en="A note on names" data-zh="关于命名">A note on names</h2>
+      <p data-en="Give an archive a name you will recognise without opening it: the title, the date, and what it meant to you. Folders help, but names do most of the work. The best archive is the one you can still explain to your future self in one line." data-zh="给归档起一个不用打开也能认出来的名字：标题、日期，以及它当时对你意味着什么。文件夹有帮助，但起名字才是关键。最好的归档，是多年后的你还能用一句话解释清楚的那一个。">Give an archive a name you will recognise without opening it: the title, the date, and what it meant to you. Folders help, but names do most of the work. The best archive is the one you can still explain to your future self in one line.</p>
+
+      <div class="tag-row" aria-label="Tags">
+        <span>#archives</span><span>#reading</span><span>#tools</span><span>#slow-web</span><span>#svg</span>
+      </div>
+    </div>
+  </article>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer-inner">
+      <div>
+        <strong>Fieldnotes</strong>
+        <span data-en=" · A fictional publication for trying PrtSvg" data-zh=" · 一个用于试用 PrtSvg 的虚构刊物"> · A fictional publication for trying PrtSvg</span>
+      </div>
+      <div class="footer-links">
+        <a href="./" data-en="PrtSvg docs" data-zh="PrtSvg 说明">PrtSvg docs</a>
+        <a href="./#install" data-en="Install" data-zh="安装">Install</a>
+        <a href="https://github.com/est/PrtSvg" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="back-top" href="#top" data-en="↑ Top" data-zh="↑ 顶部">↑ Top</a>
+  <script src="app.js"></script>
+</body>
+</html>
