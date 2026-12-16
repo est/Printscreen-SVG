@@ -19,8 +19,8 @@ const esbuildOptions = {
   legalComments: 'inline',
   banner: {
     js:
-      '/*! PrtSvg (MIT). Bundles dom-to-svg, postcss, postcss-value-parser and gradient-parser (all MIT). ' +
-      'Source: https://github.com/est/PrtSvg */',
+      '/*! Printscreen-SVG (MIT). Bundles dom-to-svg, postcss, postcss-value-parser and gradient-parser (all MIT). ' +
+      'Source: https://github.com/est/Printscreen-SVG */',
   },
 };
 

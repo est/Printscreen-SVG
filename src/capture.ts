@@ -295,7 +295,7 @@ function insertBackgroundAndMetadata(
     const title = doc.createElementNS(SVG_NS, 'title');
     title.textContent = pageTitle;
     const desc = doc.createElementNS(SVG_NS, 'desc');
-    desc.textContent = `Source: ${location.href}\nCaptured: ${capturedAt.toISOString()}\nGenerator: PrtSvg`;
+    desc.textContent = `Source: ${location.href}\nCaptured: ${capturedAt.toISOString()}\nGenerator: Printscreen-SVG`;
     svgRoot.insertBefore(desc, svgRoot.firstChild);
     svgRoot.insertBefore(title, desc);
   }
@@ -307,7 +307,7 @@ function insertBackgroundAndMetadata(
     rect.setAttribute('width', String(area.width));
     rect.setAttribute('height', String(area.height));
     rect.setAttribute('fill', effectiveCanvasColor());
-    rect.setAttribute('data-prtsvg-background', 'true');
+    rect.setAttribute('data-printscreen-svg-background', 'true');
     const children = Array.from(svgRoot.childNodes);
     const firstPaintIndex = children.findIndex(
       node =>
@@ -320,7 +320,7 @@ function insertBackgroundAndMetadata(
 
 async function attachAndInline(svgRoot: Element): Promise<void> {
   const holder = document.createElement('div');
-  holder.setAttribute('data-prtsvg-holder', '');
+  holder.setAttribute('data-printscreen-svg-holder', '');
   holder.style.cssText =
     'all:initial!important;position:fixed!important;left:-100000px!important;top:0!important;' +
     'width:0!important;height:0!important;overflow:hidden!important;pointer-events:none!important;' +
@@ -330,7 +330,7 @@ async function attachAndInline(svgRoot: Element): Promise<void> {
   try {
     await inlineResources(svgRoot);
   } catch (error) {
-    console.warn('PrtSvg: resource inlining failed', error);
+    console.warn('Printscreen-SVG: resource inlining failed', error);
   } finally {
     holder.remove();
   }

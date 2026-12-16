@@ -236,9 +236,9 @@ const CSS = `
 .busy-body { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 18px 17px; gap: 8px; }
 .spinner {
   width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--border); border-top-color: var(--accent);
-  animation: prtsvg-spin 0.7s linear infinite;
+  animation: printscreen-svg-spin 0.7s linear infinite;
 }
-@keyframes prtsvg-spin { to { transform: rotate(360deg); } }
+@keyframes printscreen-svg-spin { to { transform: rotate(360deg); } }
 .busy-title { font-weight: 600; font-size: 13px; }
 .busy-hint { color: var(--muted); font-size: 11px; }
 
@@ -320,7 +320,7 @@ class Session {
 
   constructor() {
     this.host = document.createElement('div');
-    this.host.setAttribute('data-prtsvg-root', '');
+    this.host.setAttribute('data-printscreen-svg-root', '');
     this.host.style.cssText =
       'all:initial;position:fixed!important;inset:0!important;z-index:2147483647!important;' +
       'pointer-events:auto!important;display:block!important;';

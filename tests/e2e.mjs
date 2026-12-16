@@ -108,7 +108,7 @@ async function main() {
   const blockedUrl = `${blockedServer.origin}/test.png`;
   const fixtureUrl = name => `${baseUrl}/fixtures/${name}`;
 
-  const channel = process.env.PRTSVG_CHANNEL || (process.env.CI ? undefined : 'msedge');
+  const channel = process.env.PRINTSCREEN_SVG_CHANNEL || (process.env.CI ? undefined : 'msedge');
   const browser = await chromium.launch(channel ? { channel, headless: true } : { headless: true });
   const results = [];
 
@@ -147,8 +147,8 @@ async function main() {
 
   async function openApp(page) {
     await page.evaluate(async () => {
-      window.__prtsvg = await import('/loader.js');
-      window.__prtsvg.run();
+      window.__printscreenSvg = await import('/loader.js');
+      window.__printscreenSvg.run();
     });
     await page.locator('[data-role="options"]').waitFor({ state: 'attached', timeout: 5000 });
   }
@@ -164,7 +164,7 @@ async function main() {
   async function copySvg(page) {
     await page.locator('[data-action="copy"]').click();
     await page.waitForFunction(() => {
-      const host = document.querySelector('[data-prtsvg-root]');
+      const host = document.querySelector('[data-printscreen-svg-root]');
       const status = host?.shadowRoot?.querySelector('[data-role="status"]');
       return !!status && (status.classList.contains('ok') || status.classList.contains('err'));
     }, null, { timeout: 5000 });
@@ -186,7 +186,7 @@ async function main() {
           el.getAttribute('href') ||
           '',
       }));
-      const bg = doc.querySelector('rect[data-prtsvg-background]');
+      const bg = doc.querySelector('rect[data-printscreen-svg-background]');
       const header = doc.querySelector('g[data-tag="header"]');
       const chat = doc.querySelector('g.chat');
       return {
@@ -284,7 +284,7 @@ async function main() {
       for (let i = 0; i < 14; i++) {
         await page.keyboard.press('Tab');
         const focus = await page.evaluate(() => {
-          const host = document.querySelector('[data-prtsvg-root]');
+          const host = document.querySelector('[data-printscreen-svg-root]');
           return {
             hostFocused: document.activeElement === host,
             inside: !!host?.shadowRoot?.activeElement,
@@ -319,7 +319,7 @@ async function main() {
       assertContains(await panel.innerText(), 'Capture scope', 'Switched back to English');
 
       await page.keyboard.press('Escape');
-      assertEqual(await page.locator('[data-prtsvg-root]').count(), 0, 'Host removed after Escape');
+      assertEqual(await page.locator('[data-printscreen-svg-root]').count(), 0, 'Host removed after Escape');
       assertEqual(
         await page.evaluate(() => document.activeElement?.id),
         'fixture-button',
@@ -332,10 +332,10 @@ async function main() {
       );
 
       await openApp(page);
-      await page.evaluate(() => window.__prtsvg.run());
-      assertEqual(await page.locator('[data-prtsvg-root]').count(), 1, 'Double run keeps one host');
+      await page.evaluate(() => window.__printscreenSvg.run());
+      assertEqual(await page.locator('[data-printscreen-svg-root]').count(), 1, 'Double run keeps one host');
       await page.locator('button.btn[data-action="cancel"]').click();
-      assertEqual(await page.locator('[data-prtsvg-root]').count(), 0, 'Host removed after Cancel');
+      assertEqual(await page.locator('[data-printscreen-svg-root]').count(), 0, 'Host removed after Cancel');
     });
   });
 
@@ -393,7 +393,7 @@ async function main() {
       );
 
       await page.waitForFunction(() => {
-        const host = document.querySelector('[data-prtsvg-root]');
+        const host = document.querySelector('[data-printscreen-svg-root]');
         const img = host?.shadowRoot?.querySelector('[data-role="preview-img"]');
         return !!img && img.complete && img.naturalWidth > 0;
       }, null, { timeout: 5000 });
@@ -408,7 +408,7 @@ async function main() {
       assertEqual(info.title, 'Fixture Page', 'SVG title metadata');
       assertContains(info.desc || '', `Source: ${fixtureUrl('basic.html')}`, 'SVG desc source');
       assertContains(info.desc || '', 'Captured: ', 'SVG desc capture time');
-      assertContains(info.desc || '', 'Generator: PrtSvg', 'SVG desc generator');
+      assertContains(info.desc || '', 'Generator: Printscreen-SVG', 'SVG desc generator');
       assert(info.bgRect, 'Base background rect should exist');
       assertEqual(info.bgRect.fill, 'rgb(248, 250, 252)', 'Background rect fill');
       assertEqual(info.hasStyle, false, 'Generated style block stripped');
@@ -452,7 +452,7 @@ async function main() {
 
       await page.locator('[data-action="save"]').click();
       await waitForStatus(page, () => {
-        const host = document.querySelector('[data-prtsvg-root]');
+        const host = document.querySelector('[data-printscreen-svg-root]');
         const status = host?.shadowRoot?.querySelector('[data-role="status"]');
         return !!status && status.textContent.startsWith('Saved ');
       });
@@ -475,7 +475,7 @@ async function main() {
       assertEqual(picker.closed, true, 'Writable closed');
 
       await page.locator('[data-action="close"]').click();
-      assertEqual(await page.locator('[data-prtsvg-root]').count(), 0, 'Host removed after close');
+      assertEqual(await page.locator('[data-printscreen-svg-root]').count(), 0, 'Host removed after close');
     });
   });
 
@@ -700,7 +700,7 @@ async function main() {
       assertContains(content, 'Fixture Heading Text', 'Downloaded SVG content');
 
       await waitForStatus(page, () => {
-        const host = document.querySelector('[data-prtsvg-root]');
+        const host = document.querySelector('[data-printscreen-svg-root]');
         const status = host?.shadowRoot?.querySelector('[data-role="status"]');
         return !!status && status.textContent.startsWith('Download started:');
       });
@@ -723,51 +723,42 @@ async function main() {
     });
   });
 
-  await test('docs page: bookmarklet generation, copy actions, bilingual switch and demo capture', async () => {
+  await test('docs page: bookmarklet generation, bilingual switch and demo capture', async () => {
     await withPage({ viewport: { width: 1280, height: 900 } }, async page => {
       await page.goto(`${baseUrl}/`);
-      assertContains(await page.title(), 'PrtSvg', 'Docs title');
+      assertContains(await page.title(), 'Printscreen-SVG', 'Docs title');
+      assertEqual(await page.locator('h1').innerText(), 'Printscreen-SVG', 'Docs h1');
       const loaderUrl = `${baseUrl}/loader.js`;
       const expectedBookmarklet =
         'javascript:(()=>{import(' +
         JSON.stringify(loaderUrl) +
-        ').then(m=>m.run()).catch(e=>alert("PrtSvg: "+(e&&e.message||e)))})()';
+        ').then(m=>m.run()).catch(e=>alert("Printscreen-SVG: "+(e&&e.message||e)))})()';
       const expectedSnippet = `import(${JSON.stringify(loaderUrl)}).then(m=>m.run())`;
       assertEqual(await page.locator('#bookmarklet').getAttribute('href'), expectedBookmarklet, 'Bookmarklet href');
-      assertEqual(await page.locator('#bookmarklet-code').textContent(), expectedBookmarklet, 'Bookmarklet code');
+      assertEqual(await page.locator('#bookmarklet').getAttribute('draggable'), 'true', 'Bookmarklet draggable');
+      assertContains(await page.locator('#bookmarklet').innerText(), 'Drag to bookmarks', 'Bookmarklet label');
       assertEqual(await page.locator('#snippet-code').textContent(), expectedSnippet, 'Snippet code');
-      assertEqual(await page.locator('[data-loader-url]').textContent(), loaderUrl, 'Loader URL text');
+      assertEqual(await page.locator('.bookmarklet').count(), 1, 'Single bookmarklet button');
 
       await page.locator('#bookmarklet').click();
-      assertContains(await page.locator('#install-status').innerText(), 'Drag the PrtSvg button', 'Drag hint');
+      assertContains(await page.locator('#install-status').innerText(), 'Drag the button', 'Drag hint');
       assertEqual(page.url(), `${baseUrl}/`, 'Bookmarklet click should not navigate');
 
-      await page.locator('#copy-bookmarklet').click();
-      await waitForStatus(page, () => document.getElementById('install-status').textContent.includes('Bookmarklet copied.'));
-      assertEqual(await page.evaluate(() => navigator.clipboard.readText()), expectedBookmarklet, 'Copied bookmarklet');
-      await page.locator('#copy-snippet').click();
-      await waitForStatus(page, () => document.getElementById('install-status').textContent.includes('Console snippet copied.'));
-      assertEqual(await page.evaluate(() => navigator.clipboard.readText()), expectedSnippet, 'Copied snippet');
-
       const auditEn = await auditTranslations(page);
-      assert(auditEn.attributes > 20, `Expected translated attributes, got ${auditEn.attributes}`);
+      assert(auditEn.attributes >= 8, `Expected translated attributes, got ${auditEn.attributes}`);
       assertEqual(auditEn.missing.length, 0, `Missing EN translations: ${auditEn.missing.join(', ')}`);
       await page.locator('[data-lang-toggle]').first().click();
       assertEqual(await page.getAttribute('html', 'lang'), 'zh-CN', 'html lang after switch');
-      assertContains(await page.title(), '把任意页面归档为单个 SVG', 'Chinese title');
-      assertContains(await page.locator('h1').innerText(), '把任意页面归档为单个 SVG', 'Chinese h1');
+      assertContains(await page.locator('.bookmarklet .bm-label').innerText(), '拖到书签栏', 'Chinese bookmarklet label');
+      assertContains(await page.locator('.lead').innerText(), '页面 → 单个 SVG', 'Chinese lead');
       const auditZh = await auditTranslations(page);
       assertEqual(auditZh.missing.length, 0, `Missing ZH translations: ${auditZh.missing.join(', ')}`);
-      assertEqual(await page.evaluate(() => localStorage.getItem('prtsvg.lang')), 'zh', 'Language persisted');
+      assertEqual(await page.evaluate(() => localStorage.getItem('printscreen-svg.lang')), 'zh', 'Language persisted');
       await page.reload();
-      assertContains(await page.locator('h1').innerText(), '把任意页面归档为单个 SVG', 'Chinese persists after reload');
+      assertContains(await page.locator('.bookmarklet .bm-label').innerText(), '拖到书签栏', 'Chinese persists after reload');
       await page.goto(`${baseUrl}/?lang=en`);
-      assertContains(await page.locator('h1').innerText(), 'Archive any page as a single SVG.', '?lang=en overrides stored language');
-      assertContains(
-        await page.locator('.hero-facts').innerText(),
-        '<text>',
-        'Hero fact shows escaped <text> code',
-      );
+      assertContains(await page.locator('h1').innerText(), 'Printscreen-SVG', 'Heading');
+      assertContains(await page.locator('.bookmarklet .bm-label').innerText(), 'Drag to bookmarks', '?lang=en overrides stored language');
 
       await page.goto(`${baseUrl}/demo.html?lang=en`);
       assertContains(
@@ -786,7 +777,7 @@ async function main() {
       const demoZh = await auditTranslations(page);
       assertEqual(demoZh.missing.length, 0, `Missing demo ZH translations: ${demoZh.missing.join(', ')}`);
       assertContains(await page.locator('.log-table th').first().innerText(), '标题', 'Demo table ZH');
-      assertContains(await page.title(), 'PrtSvg 演示页', 'Demo title ZH');
+      assertContains(await page.title(), 'Printscreen-SVG 演示页', 'Demo title ZH');
 
       await page.goto(`${baseUrl}/demo.html?lang=en`);
       await page.waitForFunction(() => {

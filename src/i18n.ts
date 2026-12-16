@@ -1,7 +1,7 @@
 export type Lang = 'en' | 'zh';
 
 const en = {
-  brand: 'PrtSvg',
+  brand: 'Printscreen-SVG',
   tagline: 'Page → SVG archive',
   langButton: '中文',
   close: 'Close',
@@ -69,7 +69,7 @@ const en = {
 export type MessageKey = keyof typeof en;
 
 const zh: Record<MessageKey, string> = {
-  brand: 'PrtSvg',
+  brand: 'Printscreen-SVG',
   tagline: '页面 → SVG 归档',
   langButton: 'EN',
   close: '关闭',

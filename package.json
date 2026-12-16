@@ -1,13 +1,13 @@
 {
-  "name": "prtsvg",
+  "name": "printscreen-svg",
   "version": "0.1.0",
   "private": true,
-  "description": "Bookmarklet that archives any page as a self-contained SVG, powered by dom-to-svg.",
+  "description": "Bookmarklet that saves the current page as one self-contained SVG.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/est/PrtSvg.git"
+    "url": "https://github.com/est/Printscreen-SVG.git"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
