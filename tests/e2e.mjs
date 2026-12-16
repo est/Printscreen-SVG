@@ -739,6 +739,8 @@ async function main() {
       assertContains(await page.locator('#bookmarklet').innerText(), 'Drag to bookmarks', 'Bookmarklet label');
       assertEqual(await page.locator('#snippet-code').textContent(), expectedSnippet, 'Snippet code');
       assertEqual(await page.locator('.bookmarklet').count(), 1, 'Single bookmarklet button');
+      const overflow = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+      assert(overflow <= 0, `Docs page should fit one screen, overflow ${overflow}px`);
 
       await page.locator('#bookmarklet').click();
       assertContains(await page.locator('#install-status').innerText(), 'Drag the button', 'Drag hint');

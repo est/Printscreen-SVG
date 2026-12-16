@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='9' y='6' width='14' height='20' rx='2.5' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M12 12h8M12 16h8M12 20h5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
 
   <header class="site-header">
@@ -30,25 +30,69 @@
     </div>
   </header>
 
-  <main id="main" class="hero wrap">
-    <h1>Printscreen-SVG</h1>
-    <p class="lead" data-en="Page → one SVG. Runs locally." data-zh="页面 → 单个 SVG。纯本地运行。">Page → one SVG. Runs locally.</p>
+  <main id="main" class="wrap home">
+    <section class="hero-row">
+      <div>
+        <h1>Printscreen-SVG</h1>
+        <p class="lead" data-en="Page → one SVG. Runs locally." data-zh="页面 → 单个 SVG。纯本地运行。">Page → one SVG. Runs locally.</p>
+      </div>
+      <div class="install">
+        <a class="bookmarklet" id="bookmarklet" href="#" draggable="true" aria-label="Printscreen-SVG bookmarklet">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3.2" y="1.8" width="11.6" height="15.2" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6.3 6.4h5.4M6.3 9.4h5.4M6.3 12.4h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M13.8 14.4h4.2m0 0l-1.6-1.6m1.6 1.6l-1.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="bm-label" data-en="Drag to bookmarks" data-zh="拖到书签栏">Drag to bookmarks</span>
+        </a>
+        <p class="status-line" id="install-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-    <a class="bookmarklet" id="bookmarklet" href="#" draggable="true" aria-label="Printscreen-SVG bookmarklet">
-      <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="3.2" y="1.8" width="11.6" height="15.2" rx="2" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M6.3 6.4h5.4M6.3 9.4h5.4M6.3 12.4h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M13.8 14.4h4.2m0 0l-1.6-1.6m1.6 1.6l-1.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="bm-label" data-en="Drag to bookmarks" data-zh="拖到书签栏">Drag to bookmarks</span>
-    </a>
-    <p class="status-line" id="install-status" role="status" aria-live="polite"></p>
+    <div class="info-grid">
+      <section class="info-card">
+        <h2 data-en="Use" data-zh="用法">Use</h2>
+        <ol class="info-list steps">
+          <li data-en="Click the bookmark on any page" data-zh="在任意页面点击书签">Click the bookmark on any page</li>
+          <li data-en="Whole page or drag a region" data-zh="整页，或框选区域">Whole page or drag a region</li>
+          <li data-en="Save as… or Copy SVG" data-zh="另存为… 或复制 SVG">Save as… or Copy SVG</li>
+        </ol>
+        <details class="fallback">
+          <summary data-en="CSP blocked? Console snippet" data-zh="被 CSP 拦截？控制台代码">CSP blocked? Console snippet</summary>
+          <pre class="code"><code id="snippet-code"></code></pre>
+        </details>
+      </section>
 
-    <details class="fallback">
-      <summary data-en="Blocked by CSP? Run it in the console" data-zh="被 CSP 拦截？在控制台运行">Blocked by CSP? Run it in the console</summary>
-      <pre class="code"><code id="snippet-code"></code></pre>
-    </details>
+      <section class="info-card">
+        <h2 data-en="Options" data-zh="选项">Options</h2>
+        <ul class="kv-list">
+          <li>
+            <span class="k" data-en="Scope" data-zh="范围">Scope</span>
+            <span class="v" data-en="Whole page · Region" data-zh="整页 · 区域">Whole page · Region</span>
+          </li>
+          <li>
+            <span class="k" data-en="Images" data-zh="图片">Images</span>
+            <span class="v" data-en="Inline (default) · Keep links" data-zh="内嵌（默认） · 保留链接">Inline (default) · Keep links</span>
+          </li>
+          <li>
+            <span class="k" data-en="Advanced" data-zh="高级">Advanced</span>
+            <span class="v" data-en="Sticky elements, lazy preload, background, metadata" data-zh="吸顶元素、懒加载预载、背景、元数据">Sticky elements, lazy preload, background, metadata</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="info-card">
+        <h2 data-en="Limits" data-zh="限制">Limits</h2>
+        <ul class="info-list">
+          <li data-en="Current viewport width" data-zh="按当前视口宽度">Current viewport width</li>
+          <li data-en="No embedded fonts" data-zh="不内嵌字体">No embedded fonts</li>
+          <li data-en="iframe, canvas, video skipped → Notes" data-zh="iframe、canvas、video 不捕获 → 提示">iframe, canvas, video skipped → Notes</li>
+          <li data-en="Cross-origin images need CORS" data-zh="跨域图片需要 CORS">Cross-origin images need CORS</li>
+          <li data-en="Complex CSS approximated by dom-to-svg" data-zh="复杂 CSS 由 dom-to-svg 近似">Complex CSS approximated by dom-to-svg</li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
